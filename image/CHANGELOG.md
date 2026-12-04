@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Require Dart 3.0 or later.
+
 ## 2.0.3
 
 - Fix Dart 3.0 issues
