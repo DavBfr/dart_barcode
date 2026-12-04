@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.10
+
+- Fix PDF417 left row indicator codewords for symbols whose row count is not
+  a multiple of 3, which made those barcodes unreadable
+
 ## 2.2.9
 
 - Implement POSTNET Barcode

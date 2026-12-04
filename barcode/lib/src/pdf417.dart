@@ -164,7 +164,7 @@ class BarcodePDF417 extends Barcode2D {
 
     switch (tableId) {
       case 0:
-        x = (rows - 3) ~/ 3;
+        x = (rows - 1) ~/ 3;
         break;
       case 1:
         x = securityLevel.index * 3;
