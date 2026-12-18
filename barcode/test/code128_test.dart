@@ -41,10 +41,7 @@ void main() {
         equals(<int>[105, 9, 100, 24, 88, 99, 12, 34, 56, 100, 23, 89, 18, 19]),
       );
 
-      expect(
-        bc.shortestCode('4218'.codeUnits),
-        equals(<int>[105, 42, 18]),
-      );
+      expect(bc.shortestCode('4218'.codeUnits), equals(<int>[105, 42, 18]));
 
       expect(
         bc.shortestCode('053172STB'.codeUnits),
@@ -109,26 +106,26 @@ void main() {
       );
       expect(
         bc.shortestCode(
-            '${BarcodeCode128Fnc.fnc1}30${BarcodeCode128Fnc.fnc1}9245'
-                .codeUnits),
+          '${BarcodeCode128Fnc.fnc1}30${BarcodeCode128Fnc.fnc1}9245'.codeUnits,
+        ),
         equals(<int>[105, 102, 30, 102, 92, 45]),
       );
       expect(
         bc.shortestCode(
-            '${BarcodeCode128Fnc.fnc1}301${BarcodeCode128Fnc.fnc1}92'
-                .codeUnits),
+          '${BarcodeCode128Fnc.fnc1}301${BarcodeCode128Fnc.fnc1}92'.codeUnits,
+        ),
         equals(<int>[103, 102, 19, 16, 17, 99, 102, 92]),
       );
       expect(
         bc.shortestCode(
-            '${BarcodeCode128Fnc.fnc1}3010${BarcodeCode128Fnc.fnc1}92'
-                .codeUnits),
+          '${BarcodeCode128Fnc.fnc1}3010${BarcodeCode128Fnc.fnc1}92'.codeUnits,
+        ),
         equals(<int>[105, 102, 30, 10, 102, 92]),
       );
       expect(
         bc.shortestCode(
-            '${BarcodeCode128Fnc.fnc1}3B10${BarcodeCode128Fnc.fnc1}92'
-                .codeUnits),
+          '${BarcodeCode128Fnc.fnc1}3B10${BarcodeCode128Fnc.fnc1}92'.codeUnits,
+        ),
         equals(<int>[103, 102, 19, 34, 17, 16, 99, 102, 92]),
       );
 
@@ -175,7 +172,8 @@ void main() {
       expect(
         bc.adaptData('te{2}st{4}1{3}{1}3'),
         equals(
-            'te${BarcodeCode128Fnc.fnc2}st${BarcodeCode128Fnc.fnc4}1${BarcodeCode128Fnc.fnc3}${BarcodeCode128Fnc.fnc1}3'),
+          'te${BarcodeCode128Fnc.fnc2}st${BarcodeCode128Fnc.fnc4}1${BarcodeCode128Fnc.fnc3}${BarcodeCode128Fnc.fnc1}3',
+        ),
       );
     }
   });
@@ -229,7 +227,8 @@ void main() {
       expect(
         bc.adaptData('x(3)0(92)x', true),
         equals(
-            'x${BarcodeCode128Fnc.fnc1}(3) 0${BarcodeCode128Fnc.fnc1}(92) x'),
+          'x${BarcodeCode128Fnc.fnc1}(3) 0${BarcodeCode128Fnc.fnc1}(92) x',
+        ),
       );
 
       expect(
@@ -258,8 +257,10 @@ void main() {
     }
   });
   test('Barcode GS1-128 text keep parenthesis no space', () {
-    final bc =
-        Barcode.gs128(keepParenthesis: true, addSpaceAfterParenthesis: false);
+    final bc = Barcode.gs128(
+      keepParenthesis: true,
+      addSpaceAfterParenthesis: false,
+    );
     if (bc is BarcodeCode128) {
       expect(
         bc.adaptData('(3)0(92)', true),
@@ -285,7 +286,7 @@ void main() {
       86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, //
       10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, //
       28, 29, 30, 31, BarcodeMaps.code128FNC1, BarcodeMaps.code128FNC2,
-      BarcodeMaps.code128FNC3, BarcodeMaps.code128FNC4
+      BarcodeMaps.code128FNC3, BarcodeMaps.code128FNC4,
     };
 
     const code128B = <int>{
@@ -296,11 +297,11 @@ void main() {
       103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, //
       117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127,
       BarcodeMaps.code128FNC1, BarcodeMaps.code128FNC2,
-      BarcodeMaps.code128FNC3, BarcodeMaps.code128FNC4
+      BarcodeMaps.code128FNC3, BarcodeMaps.code128FNC4,
     };
 
     const code128C = <int>{
-      48, 49, 50, 51, 52, 53, 54, 55, 56, 57, BarcodeMaps.code128FNC1 //
+      48, 49, 50, 51, 52, 53, 54, 55, 56, 57, BarcodeMaps.code128FNC1, //
     };
 
     expect(
@@ -309,44 +310,65 @@ void main() {
     );
 
     expect(
-      Barcode.code128(useCode128A: true, useCode128B: false, useCode128C: false)
-          .charSet,
+      Barcode.code128(
+        useCode128A: true,
+        useCode128B: false,
+        useCode128C: false,
+      ).charSet,
       equals(<int>{...code128A}),
     );
 
     expect(
-      Barcode.code128(useCode128A: true, useCode128B: true, useCode128C: false)
-          .charSet,
+      Barcode.code128(
+        useCode128A: true,
+        useCode128B: true,
+        useCode128C: false,
+      ).charSet,
       equals(<int>{...code128A, ...code128B}),
     );
 
     expect(
-      Barcode.code128(useCode128A: false, useCode128B: true, useCode128C: false)
-          .charSet,
+      Barcode.code128(
+        useCode128A: false,
+        useCode128B: true,
+        useCode128C: false,
+      ).charSet,
       equals(<int>{...code128B}),
     );
 
     expect(
-      Barcode.code128(useCode128A: false, useCode128B: false, useCode128C: true)
-          .charSet,
+      Barcode.code128(
+        useCode128A: false,
+        useCode128B: false,
+        useCode128C: true,
+      ).charSet,
       equals(<int>{...code128C}),
     );
 
     expect(
-      Barcode.code128(useCode128A: true, useCode128B: false, useCode128C: true)
-          .charSet,
+      Barcode.code128(
+        useCode128A: true,
+        useCode128B: false,
+        useCode128C: true,
+      ).charSet,
       equals(<int>{...code128A, ...code128C}),
     );
 
     expect(
-      Barcode.code128(useCode128A: false, useCode128B: true, useCode128C: true)
-          .charSet,
+      Barcode.code128(
+        useCode128A: false,
+        useCode128B: true,
+        useCode128C: true,
+      ).charSet,
       equals(<int>{...code128B, ...code128C}),
     );
 
     expect(
-      Barcode.code128(useCode128A: true, useCode128B: true, useCode128C: true)
-          .charSet,
+      Barcode.code128(
+        useCode128A: true,
+        useCode128B: true,
+        useCode128C: true,
+      ).charSet,
       equals(<int>{...code128A, ...code128B, ...code128C}),
     );
   });

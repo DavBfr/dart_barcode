@@ -58,19 +58,29 @@ void main() {
 
   test('Barcode CODE 39 error', () {
     final bc = Barcode.code39();
-    expect(() => bc.make('Léo', width: 1, height: 1),
-        throwsA(const TypeMatcher<BarcodeException>()));
+    expect(
+      () => bc.make('Léo', width: 1, height: 1),
+      throwsA(const TypeMatcher<BarcodeException>()),
+    );
   });
 
   test('Barcode CODE 39 fromType', () {
-    expect(Barcode.fromType(BarcodeType.Code39),
-        equals(const TypeMatcher<BarcodeCode39>()));
+    expect(
+      Barcode.fromType(BarcodeType.Code39),
+      equals(const TypeMatcher<BarcodeCode39>()),
+    );
   });
 
   test('Barcode CODE 39 without spacers', () {
     final bc = Barcode.code39(drawSpacers: false);
-    final elements = bc.make('CODE-39',
-        width: 100, height: 100, drawText: true, fontHeight: 1, textPadding: 1);
+    final elements = bc.make(
+      'CODE-39',
+      width: 100,
+      height: 100,
+      drawText: true,
+      fontHeight: 1,
+      textPadding: 1,
+    );
 
     final textElements = elements.whereType<BarcodeText>();
 
@@ -81,8 +91,14 @@ void main() {
 
   test('Barcode CODE 39 with spacers', () {
     final bc = Barcode.code39(drawSpacers: true);
-    final elements = bc.make('CODE-39',
-        width: 100, height: 100, drawText: true, fontHeight: 1, textPadding: 1);
+    final elements = bc.make(
+      'CODE-39',
+      width: 100,
+      height: 100,
+      drawText: true,
+      fontHeight: 1,
+      textPadding: 1,
+    );
 
     final textElements = elements.whereType<BarcodeText>();
 

@@ -73,10 +73,7 @@ void main() {
 
   test('Barcode CODE 93 operations', () {
     final bc = Barcode.code93();
-    expect(
-      bc.make('A', width: 1, height: 1).toList().length,
-      equals(31),
-    );
+    expect(bc.make('A', width: 1, height: 1).toList().length, equals(31));
   });
 
   test('Barcode CODE 93 error', () {

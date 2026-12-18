@@ -23,7 +23,7 @@ all: format
 format: image/lib/src/pubspec.dart demo/.metadata flutter/example/.metadata format-dart
 
 format-dart: $(DART_SRC)
-	$(DART_BIN) format --fix $^
+	$(DART_BIN) format $^
 
 .coverage:
 	which coverage || $(DART_BIN) pub global activate coverage

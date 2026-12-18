@@ -30,8 +30,11 @@ void main() {
 
     expect(bc.toSvg('0'), matchesGoldenString('datamatrix/0.svg'));
     expect(
-      bc.toSvg(String.fromCharCodes(
-          Iterable<int>.generate(256 - 32).map((e) => e + 32))),
+      bc.toSvg(
+        String.fromCharCodes(
+          Iterable<int>.generate(256 - 32).map((e) => e + 32),
+        ),
+      ),
       matchesGoldenString('datamatrix/224.svg'),
     );
   });
@@ -39,12 +42,15 @@ void main() {
   test('Barcode DataMatrix GS1', () {
     // https://online-barcode-reader.inliteresearch.com/
     expect(
-        bc.toSvgBytes((DataMatrixEncoder()
+      bc.toSvgBytes(
+        (DataMatrixEncoder()
               ..fnc1()
               ..ascii('01034531200000111719112510ABCD1234')
               ..fnc1()
               ..ascii('2110'))
-            .toBytes()),
-        matchesGoldenString('datamatrix/gs1.svg'));
+            .toBytes(),
+      ),
+      matchesGoldenString('datamatrix/gs1.svg'),
+    );
   });
 }

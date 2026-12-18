@@ -19,14 +19,21 @@ import 'package:test/test.dart';
 
 void main() {
   test('BarcodeException', () {
-    expect(const BarcodeException('message').toString(),
-        equals('BarcodeException: message'));
+    expect(
+      const BarcodeException('message').toString(),
+      equals('BarcodeException: message'),
+    );
   });
 
   test('Barcode operations', () {
     final bc = Barcode.code39();
-    final operations =
-        bc.make('ABC', width: 200, height: 50, drawText: true, fontHeight: 10);
+    final operations = bc.make(
+      'ABC',
+      width: 200,
+      height: 50,
+      drawText: true,
+      fontHeight: 10,
+    );
 
     for (var op in operations) {
       expect(op.toString(), const TypeMatcher<String>());

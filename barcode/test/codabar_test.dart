@@ -47,7 +47,7 @@ void main() {
     const results = [
       'c94a2d59', 'c94a6d49', 'c94a6d52', 'c94a2d53', '4b4a2d59', '4b4a6d49', //
       '4b4a6d52', '4b4a2d53', '934a2d59', '934a6d49', '934a6d52', '934a2d53', //
-      '994a2d59', '994a6d49', '994a6d52', '994a2d53'
+      '994a2d59', '994a6d49', '994a6d52', '994a2d53',
     ];
 
     for (var n = 0; n < 16; n++) {
@@ -65,14 +65,14 @@ void main() {
 
   test('Barcode CODABAR error', () {
     final bc = Barcode.codabar();
-    expect(() => bc.make('AABBCCDD', width: 1, height: 1),
-        throwsA(const TypeMatcher<BarcodeException>()));
+    expect(
+      () => bc.make('AABBCCDD', width: 1, height: 1),
+      throwsA(const TypeMatcher<BarcodeException>()),
+    );
   });
 
   test('Barcode CODABAR explicit Start Stop', () {
-    final bc = Barcode.codabar(
-      explicitStartStop: true,
-    );
+    final bc = Barcode.codabar(explicitStartStop: true);
     if (bc is! Barcode1D) {
       throw Exception('bc is not a Barcode1D');
     }
@@ -105,9 +105,10 @@ void main() {
     expect(bc3.getText(r'6346368'), equals('A6346368B'));
 
     final bc4 = Barcode.codabar(
-        printStartStop: true,
-        start: BarcodeCodabarStartStop.B,
-        stop: BarcodeCodabarStartStop.D);
+      printStartStop: true,
+      start: BarcodeCodabarStartStop.B,
+      stop: BarcodeCodabarStartStop.D,
+    );
     if (bc4 is! Barcode1D) {
       throw Exception('bc is not a Barcode1D');
     }

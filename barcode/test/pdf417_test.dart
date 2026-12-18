@@ -33,8 +33,11 @@ int _pattern(List<bool> row, int offset) {
 /// Looks up the codeword value whose pattern in cluster [table] is [pattern].
 int _codewordValue(int table, int pattern) {
   final value = codewords[table].indexOf(pattern);
-  expect(value, greaterThanOrEqualTo(0),
-      reason: 'pattern is not a valid cluster-$table codeword');
+  expect(
+    value,
+    greaterThanOrEqualTo(0),
+    reason: 'pattern is not a valid cluster-$table codeword',
+  );
   return value;
 }
 
@@ -52,8 +55,9 @@ void main() {
       for (var len = 1; len <= 60; len += 7) {
         final data = 'abcdefgh-0123456789' * 4;
         final bc = BarcodePDF417(securityLevel, 4, 154 / 36);
-        final matrix =
-            bc.convert(Uint8List.fromList(utf8.encode(data.substring(0, len))));
+        final matrix = bc.convert(
+          Uint8List.fromList(utf8.encode(data.substring(0, len))),
+        );
 
         final rows = matrix.height;
         final columns = (matrix.width - 1) ~/ 17 - 4;
@@ -86,17 +90,28 @@ void main() {
               break;
           }
 
-          expect(left, equals(30 * (r ~/ 3) + expectedLeftX),
-              reason: 'left row indicator of row $r '
-                  '($rows rows, $columns columns, $securityLevel)');
-          expect(right, equals(30 * (r ~/ 3) + expectedRightX),
-              reason: 'right row indicator of row $r '
-                  '($rows rows, $columns columns, $securityLevel)');
+          expect(
+            left,
+            equals(30 * (r ~/ 3) + expectedLeftX),
+            reason:
+                'left row indicator of row $r '
+                '($rows rows, $columns columns, $securityLevel)',
+          );
+          expect(
+            right,
+            equals(30 * (r ~/ 3) + expectedRightX),
+            reason:
+                'right row indicator of row $r '
+                '($rows rows, $columns columns, $securityLevel)',
+          );
         }
       }
     }
 
-    expect(rowCountsSeen.where((r) => r % 3 != 0), isNotEmpty,
-        reason: 'test data must cover row counts not divisible by 3');
+    expect(
+      rowCountsSeen.where((r) => r % 3 != 0),
+      isNotEmpty,
+      reason: 'test data must cover row counts not divisible by 3',
+    );
   });
 }

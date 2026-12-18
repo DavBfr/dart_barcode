@@ -1,9 +1,9 @@
 // This file is generated automatically, do not modify
 
-// ignore_for_file: public_member_api_docs, constant_identifier_names, avoid_classes_with_only_static_members
+// ignore_for_file: public_member_api_docs, constant_identifier_names, avoid_classes_with_only_static_members, avoid_redundant_argument_values
 
 mixin Pubspec {
-  static final buildDate = DateTime.utc(2023, 5, 22, 11, 50, 16);
+  static final buildDate = DateTime.utc(2026, 12, 18, 12, 54, 36);
 
   static const name = 'barcode_image';
 
@@ -36,7 +36,7 @@ mixin Pubspec {
   static const versionIsPreRelease = false;
 
   static const environment = <dynamic, dynamic>{
-    'sdk': '>=2.12.0 <4.0.0',
+    'sdk': '>=3.0.0 <4.0.0',
   };
 
   static const dependencies = <dynamic, dynamic>{
