@@ -18,7 +18,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:barcode/barcode.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'painter.dart';
 
@@ -33,7 +33,7 @@ class BarcodeWidget extends StatelessWidget {
     Key? key,
     required String data,
     required this.barcode,
-    this.color = Colors.black,
+    this.color = const Color(0xFF000000),
     this.backgroundColor,
     this.decoration,
     this.margin,
@@ -53,7 +53,7 @@ class BarcodeWidget extends StatelessWidget {
     Key? key,
     required Uint8List data,
     required this.barcode,
-    this.color = Colors.black,
+    this.color = const Color(0xFF000000),
     this.backgroundColor,
     this.decoration,
     this.margin,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.5
+
+- Remove deprecated material dependency
+
 ## 2.0.4
 
 - Fix Flutter 3.10 issues
